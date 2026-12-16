@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký ở ký túc xá học kỳ hè</title>
+    <style>
+      body {
+        margin: 8px;
+        font-family: "Times New Roman", serif;
+        font-size: 16px;
+      }
+
+      h1 {
+        font-size: 2em;
+      }
+
+      form p,
+      fieldset,
+      .ghi-chu,
+      .nut-hanh-dong {
+        margin: 16px 0;
+      }
+
+      input[type="text"],
+      select,
+      textarea {
+        box-sizing: border-box;
+      }
+
+      input[type="text"] {
+        height: 30px;
+      }
+
+      textarea {
+        width: 340px;
+        max-width: 100%;
+        height: 70px;
+      }
+
+      fieldset {
+        border: 0;
+        padding: 0;
+      }
+
+      legend {
+        padding: 0;
+      }
+
+      .loai-phong label {
+        margin-right: 16px;
+      }
+
+      .tien-ich label {
+        margin-right: 16px;
+      }
+
+      .ghi-chu {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      button {
+        font-size: 1em;
+        padding: 5px 12px;
+      }
+
+      .nut-hanh-dong button + button {
+        margin-left: 8px;
+      }
+
+      @media (max-width: 390px) {
+        h1 {
+          font-size: 2.1em;
+          line-height: 1.15;
+        }
+
+        form p {
+          display: flex;
+          align-items: center;
+        }
+
+        form p label {
+          flex: 0 0 auto;
+          margin-right: 8px;
+        }
+
+        form p input[type="text"] {
+          flex: 1;
+          min-width: 120px;
+        }
+
+        .loai-phong label {
+          display: inline;
+          margin-right: 12px;
+        }
+
+        .ghi-chu {
+          display: grid;
+          grid-template-columns: auto 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Đăng ký ở ký túc xá học kỳ hè</h1>
+    <p>Phiếu dành cho sinh viên ở lại trường học kỳ hè. Hạn nộp: hết ngày 30 tháng 5.</p>
+    <form action="/phong-he" method="post">
+      <p>
+        <label for="ho-ten">Họ tên</label>
+        <input type="text" id="ho-ten" name="ho_ten" required>
+      </p>
+      <p>
+        <label for="ma-sinh-vien">Mã sinh viên</label>
+        <input type="text" id="ma-sinh-vien" name="ma_sinh_vien" required>
+      </p>
+      <fieldset class="loai-phong">
+        <legend>Loại phòng:</legend>
+        <label for="phong-4"><input type="radio" id="phong-4" name="loai_phong" value="phong_4" required> Phòng 4 người</label>
+        <label for="phong-6"><input type="radio" id="phong-6" name="loai_phong" value="phong_6"> Phòng 6 người</label>
+      </fieldset>
+      <p>
+        <label for="khu-nha">Khu nhà</label>
+        <select id="khu-nha" name="khu_nha">
+          <option value="nha_a">Nhà A</option>
+          <option value="nha_b">Nhà B</option>
+          <option value="nha_c">Nhà C</option>
+        </select>
+      </p>
+      <fieldset class="tien-ich">
+        <legend>Tiện ích muốn dùng:</legend>
+        <label for="may-giat"><input type="checkbox" id="may-giat" name="tien_ich" value="may_giat"> Máy giặt chung</label>
+        <label for="tu-lanh"><input type="checkbox" id="tu-lanh" name="tien_ich" value="tu_lanh"> Tủ lạnh chung</label>
+        <label for="cho-de-xe"><input type="checkbox" id="cho-de-xe" name="tien_ich" value="de_xe"> Chỗ để xe đạp</label>
+      </fieldset>
+      <div class="ghi-chu">
+        <label for="ghi-chu">Ghi chú</label>
+        <textarea id="ghi-chu" name="ghi_chu" maxlength="150"></textarea>
+      </div>
+      <div class="nut-hanh-dong">
+        <button type="submit">Gửi phiếu</button>
+        <button type="reset">Nhập lại</button>
+      </div>
+    </form>
+  </body>
+</html>
